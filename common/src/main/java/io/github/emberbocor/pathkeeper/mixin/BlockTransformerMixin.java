@@ -15,7 +15,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(BlockTransformer.class)
 public class BlockTransformerMixin {
     @Redirect(
-            method = "transformBlock",
+            // NeoForge moves the loop into an overload with a Holder argument, so every transformBlock is matched.
+            method = "transformBlock*",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/levelgen/feature/stateproviders/BlockStateProvider;getOptionalState(Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;")
     )
     @Nullable
