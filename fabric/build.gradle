@@ -8,6 +8,12 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
 }
 
+// Compile against the Mixin of the minimum Fabric Loader (0.18.2): Mixin 0.17.4+ stores "at" of @Redirect as an array,
+// which crashes MixinExtras 0.5.4 and older (Fabric Loader before 0.19.5). Dev runs keep the Mixin of fabric_loader_version.
+configurations.named('compileClasspath') {
+    resolutionStrategy.force 'net.fabricmc:sponge-mixin:0.16.5+mixin.0.8.7'
+}
+
 loom {
     runs {
         client {
